@@ -1,4 +1,6 @@
-# Phase 7 correction — private prize and punishment wheels
+# Historical decision — private prize and punishment wheels
+
+> This is the legacy 0006/0007 migration decision, not current setup instructions. See [database setup](docs/DATABASE-SETUP.md) before applying migrations.
 
 This update replaces the approval-based wheel model.
 

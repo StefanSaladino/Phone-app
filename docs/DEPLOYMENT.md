@@ -1,4 +1,6 @@
-# Free Netlify deployment
+# Deployment
+
+The application targets free-tier operation. Verify usage and provider configuration; static build success does not establish hosted database or notification readiness.
 
 ## Recommended Git workflow
 
@@ -10,6 +12,9 @@
 ```text
 VITE_SUPABASE_URL
 VITE_SUPABASE_PUBLISHABLE_KEY
+VITE_VAPID_PUBLIC_KEY      # public push subscription key
+VITE_GOOGLE_MAPS_API_KEY   # restricted browser key, optional map
+VITE_GOOGLE_MAPS_MAP_ID    # optional map setting
 ```
 
 5. Trigger a deployment.
@@ -43,3 +48,7 @@ On each iPhone:
 3. Choose **Add to Home Screen**.
 4. Keep the name **Together** and tap **Add**.
 5. Open the new Home Screen icon and sign in.
+
+## Database and worker readiness
+
+Check [database setup](DATABASE-SETUP.md). Configure [server-side delivery](../supabase/functions/send-notifications/README.md) separately; private VAPID, cron and service-role secrets do not belong in browser or Netlify configuration. Execute [validation](VALIDATION.md) before promotion.
