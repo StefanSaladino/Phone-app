@@ -102,6 +102,7 @@ export async function saveNotificationPreferences(
   return preferences;
 }
 
+// Persist subscription through the guarded RPC; browser device state is not authorization.
 export async function savePushSubscription({
   endpoint,
   p256dhKey,
@@ -140,6 +141,7 @@ export async function disablePushSubscription(endpoint: string): Promise<void> {
   }
 }
 
+// Queue acceptance is not delivery confirmation; the scheduled worker performs delivery.
 export async function enqueueTestNotification(): Promise<void> {
   const result = await supabase.rpc('enqueue_test_notification');
 

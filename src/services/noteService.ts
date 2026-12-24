@@ -11,7 +11,6 @@ interface CreateNoteOptions {
 const noteSelection =
   'id, couple_id, author_id, recipient_id, message, delivery_mode, seen_at, dismissed_at, created_at';
 
-/** Converts unknown Supabase errors into stable application errors. */
 function toError(error: unknown, fallbackMessage: string): Error {
   if (error instanceof Error) return error;
   return new Error(fallbackMessage);
@@ -60,9 +59,9 @@ export async function createNote({
 }
 
 /**
- * Claims the oldest pending surprise using normal table access.
- * The recipient-only RLS policy and column-level grants allow only delivery
- * timestamps to be changed; note content and participants remain immutable.
+ * Claims the oldest pending surprise through a conditional update. The
+ * recipient-only grants restrict writes to delivery timestamps; another tab
+ * can win the claim, in which case the caller receives null.
  */
 export async function claimNextLoginNote(
   coupleId: string,

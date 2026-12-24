@@ -1,4 +1,4 @@
-# send-notifications Edge Function
+# Notification delivery worker
 
 Claims due rows from `notification_jobs`, sends Web Push messages to every active device for the recipient, records delivery health, retries transient failures, and disables expired endpoints.
 
@@ -18,7 +18,7 @@ SUPABASE_URL
 SUPABASE_SERVICE_ROLE_KEY
 ```
 
-Deploy without gateway JWT verification because the cron request is authenticated by the separate `x-cron-secret` header:
+For an explicitly authorized deployment, the scheduled request authenticates through the separate `x-cron-secret` header rather than gateway JWT verification. Verify the target, secret checks and scheduled trigger before deploying:
 
 ```bash
 npx supabase functions deploy send-notifications --no-verify-jwt

@@ -19,6 +19,7 @@ export function CoupleProvider({ children }: CoupleProviderProps) {
   const [workspace, setWorkspace] = useState<CoupleWorkspace | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Discard late workspace responses after the authenticated identity changes.
   const requestCounter = useRef(0);
   const workspaceRef = useRef<CoupleWorkspace | null>(null);
   const loadedUserIdRef = useRef<string | null>(null);
